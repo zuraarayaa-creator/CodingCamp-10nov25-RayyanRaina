@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todo List Apps</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    h1 {
+      color: pink;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 5px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      color:pink;
+      font-weight: bold;
+    }
+
+    .btn-add { background-color: bisque; }
+    .btn-clear { background-color: powderblue; }
+    .btn-filter { background-color: powderblue; }
+
+    ul {
+      list-style-type: none;
+      padding: 0;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h1>Todo list Apps</h1>
+  </header>
+
+  <!-- Input Section -->
+  <main>
+    <section>
+      <input type="text" id="todo-input" placeholder="Enter a new todo item">
+      <input type="date" id="todo-date">
+      <button class="btn-add" onclick="addTodo()">Add</button>
+    </section>
+
+    <!-- Action Section -->
+    <section>
+      <button class="btn-clear" onclick="clearTodos()">Clear all todos</button>
+      <button class="btn-filter" onclick="filterTodos()">Filter all todos</button>
+    </section>
+
+    <!-- Todo List Section -->
+    <section>
+      <h3>List of Todos</h3>
+      <ul id="todo-list">
+        <li>No todo available</li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 todo list Apps</p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    function addTodo() {
+      const input = document.getElementById("todo-input");
+      const date = document.getElementById("todo-date");
+      const list = document.getElementById("todo-list");
+
+      if (input.value.trim() === "") {
+        alert("Isi dulu todo item!");
+        return;
+      }
+
+      // Hapus pesan default "No todo available"
+      if (list.children.length === 1 && list.children[0].textContent === "No todo available") {
+        list.innerHTML = "";
+      }
+
+      const li = document.createElement("li");
+      li.textContent = input.value + (date.value ? " (due: " + date.value + ")" : "");
+      list.appendChild(li);
+
+      input.value = "";
+      date.value = "";
+    }
+
+    function clearTodos() {
+      const list = document.getElementById("todo-list");
+      list.innerHTML = "<li>No todo available</li>";
+    }
+
+    function filterTodos() {
+      const filterDate = document.getElementById("todo-date").value;
+      const list = document.getElementById("todo-list");
+      const items = list.getElementsByTagName("li");
+
+      for (let i = 0; i < items.length; i++) {
+        const item = items[i];
+        if (filterDate && !item.textContent.includes(filterDate)) {
+          item.style.display = "none";
+        } else {
+          item.style.display = "list-item";
+        }
+      }
+    }
+  </script>
+</body>
+</html>
